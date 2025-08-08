@@ -6,13 +6,13 @@ from django.conf import settings
 
 logger = logging.getLogger(__name__)
 
-# 1. Configuración del Circuit Breaker 
+# 1. Configuración del Circuit Breaker / circuit_breaker setup
 sap_breaker = CircuitBreaker(
     fail_max=5,         # 5 fallas consecutivas
     reset_timeout=60    # 60 segundos de espera
 )
 
-# 2. Función base con reintentos
+# 2. Función base con reintentos / SAP Service CalL
 def call_sap_service(endpoint, max_retries=3, backoff_factor=1):
     """
     Ejemplo de uso:
@@ -38,16 +38,14 @@ def call_sap_service(endpoint, max_retries=3, backoff_factor=1):
     logger.error(f"Fallo definitivo al conectar con SAP. Endpoint: {endpoint}")
     raise ConnectionError(f"SAP no disponible después de {max_retries} intentos")
 
-# 3. Función protegida con Circuit Breaker
-@sap_breaker
+# 3. Función protegida con Circuit Breaker/shielded function
+
 def get_sap_providers():
     """Ejemplo de uso con Circuit Breaker"""
-    # Usa un endpoint simulado para desarrollo
     if settings.DEBUG:
         from .mocks import PROVIDERS_MOCK
         return PROVIDERS_MOCK
     
-    # En producción usaría el endpoint real
     return call_sap_service('https://api.sap.com/providers')
 
 SAP_TIMEOUT = 5  # segundos

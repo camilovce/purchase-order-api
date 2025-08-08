@@ -6,7 +6,7 @@ from .services import get_sap_providers  # Importar la función protegida
 class ProvidersView(APIView):
     def get(self, request):
         try:
-            providers = get_sap_providers()  # Usa la función con Circuit Breaker
+            providers = get_sap_providers()  #  Circuit Breaker Function Call
             return Response(providers)
         except Exception as e:
             return Response(

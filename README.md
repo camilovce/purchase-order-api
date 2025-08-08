@@ -1,20 +1,20 @@
 # 🛍️ Purchase Order API - Sistema de Gestión de Órdenes de Compra
 
-## 📋 Descripción
+## Descripción
 API REST desarrollada en Django para gestión de órdenes de compra con integración SAP. Sistema robusto con autenticación JWT, manejo de errores con circuit breaker pattern, y documentación automática con Swagger.
 
-## ✨ Características Principales
+## Características Principales
 
-- **🔐 Autenticación JWT** - Sistema seguro de autenticación con tokens
-- **📊 Gestión de Órdenes** - CRUD completo para órdenes de compra
-- **🔄 Integración SAP** - Sincronización de proveedores con sistema SAP (mock/real)
-- **📝 Documentación Automática** - Swagger/OpenAPI integrado
-- **🛡️ Circuit Breaker** - Protección contra fallos de servicios externos
-- **📈 Logs Detallados** - Sistema completo de auditoría y logging
-- **✅ Tests Incluidos** - Cobertura de tests unitarios y de integración
-- **🚀 Manejo de Errores Avanzado** - Sistema robusto de manejo de excepciones
+- **Autenticación JWT** - Sistema seguro de autenticación con tokens
+- **Gestión de Órdenes** - CRUD completo para órdenes de compra
+- **Integración SAP** - Sincronización de proveedores con sistema SAP (mock/real)
+- **Documentación Automática** - Swagger/OpenAPI integrado
+- **Circuit Breaker** - Protección contra fallos de servicios externos
+- **Logs Detallados** - Sistema completo de auditoría y logging
+- **Tests Incluidos** - Cobertura de tests unitarios y de integración
+- **Manejo de Errores Avanzado** - Sistema robusto de manejo de excepciones
 
-## 🛠️ Tecnologías Utilizadas
+## Tecnologías Utilizadas
 
 - **Backend:** Django 4.2.7, Django REST Framework 3.14
 - **Base de Datos:** SQLite (desarrollo) / PostgreSQL ready (producción)
@@ -23,12 +23,12 @@ API REST desarrollada en Django para gestión de órdenes de compra con integrac
 - **Testing:** Django Test Framework
 - **Integración Externa:** Requests + Tenacity (retry logic)
 
-## 📦 Instalación
+## Instalación
 
 ### Prerrequisitos
 - Python 3.10 o superior
 - pip
-- virtualenv (recomendado)
+- virtualenv 
 
 ### Pasos de Instalación
 
@@ -108,7 +108,7 @@ Headers: Authorization: Bearer <token>
 }
 ```
 
-## 📚 Documentación API
+## Documentación API
 
 - **Swagger UI:** http://localhost:8000/swagger/
 - **ReDoc:** http://localhost:8000/redoc/
@@ -127,21 +127,9 @@ coverage run --source='.' manage.py test
 coverage report
 ```
 
-## 📁 Estructura del Proyecto
 
-```
-purchase_order_api/
-├── apps/
-│   ├── authentication/     # Módulo de autenticación
-│   ├── orders/            # Gestión de órdenes
-│   └── sap_integration/   # Integración con SAP
-├── purchase_order_api/    # Configuración principal
-├── logs/                  # Archivos de log
-├── tests/                 # Tests del proyecto
-└── requirements.txt       # Dependencias
-```
 
-## 🔧 Configuración
+## Configuración
 
 ### Variables de Entorno Principales
 
@@ -171,23 +159,14 @@ El sistema implementa circuit breaker para manejar fallos de SAP:
 - Verificación de formatos de ID
 - Prevención de fechas futuras en órdenes
 
-## 📝 Pendientes / Mejoras Futuras
-
-- [ ] Implementar WebSockets para notificaciones en tiempo real
-- [ ] Agregar caché con Redis
-- [ ] Implementar rate limiting
-- [ ] Agregar exportación a PDF/Excel
-- [ ] Integración con sistema de emails
-- [ ] Dashboard de métricas
-
 ## 👥 Autor
 
 **[Tu Nombre]**
-- Email: tu.email@example.com
-- LinkedIn: [tu-linkedin]
-- GitHub: [tu-github]
+- Email: milovlbc@gmail.com
+- LinkedIn: camilovce
+- GitHub: camilovce
 
-## 📄 Licencia
+## Licencia
 
 Este proyecto fue desarrollado como parte de un proceso de selección técnica.
 
